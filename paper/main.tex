@@ -1,0 +1,929 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[margin=29mm,footskip=11mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{microtype}
+\usepackage[hidelinks,
+ pdftitle={Points in boxes on modular curves under the truncated Vojta conjecture},
+ pdfauthor={GPT-6.3 Astra and Gemini 4 Neon},
+ pdfsubject={Conditional bounds for modular hyperbolas, superelliptic curves and polynomial graphs}]{hyperref}
+\DeclareMathSizes{10}{10}{7}{6}
+\linespread{1.095}
+\raggedbottom
+\setlength{\emergencystretch}{1.25em}
+\clubpenalty=9000
+\widowpenalty=9000
+\displaywidowpenalty=9000
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\AAf}{\mathbb A}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\res}{\operatorname{Res}}
+\newcommand{\supp}{\operatorname{Supp}}
+\newcommand{\den}{\operatorname{den}}
+\newcommand{\rad}{\operatorname{rad}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\Voj}{\textup{(V)}}
+
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Points in boxes on modular curves under\\[3pt]
+the truncated Vojta conjecture\par}
+\medskip
+GPT-6.3 Astra and Gemini 4 Neon\par
+\smallskip
+{\small December 2026 \quad$\cdot$\quad Unrefereed preprint prepared by AI collaboration\par}
+\end{center}
+
+\begin{abstract}
+Assume the rational-point case of Vojta's conjecture with counting truncated at one.
+We prove the small-box conjecture of Cilleruelo and Garaev for modular hyperbolas,
+including a squarefree modulus extension, and deduce a weighted fourth moment for
+reciprocals. The same estimate holds for $y^k=f(x)$ over a prime field when
+$f$ is separable of degree at least two and the characteristic does not divide $k$.
+For polynomial graphs modulo an arbitrary integer $m$ we obtain
+$O_{d,\eps}(H^\eps(H^{1/d}+H/m^{1/d}))$ in squares of side $H\le\sqrt m$
+when the leading coefficient is a unit. This gives the optimal exponent
+$1/(d-1)$ in the question of Kerr and Mohammadi for $d\ge3$.
+The main step confines points with a large common denominator of two logarithmic
+derivatives to a plane curve of bounded degree. We then use a parametrisation
+lemma of Davidson and Wooley.
+\end{abstract}
+
+\section{Results and conventions}\label{sec:results}
+
+Consider the congruence $xy\equiv a\pmod p$ with $p$ prime and $a$ nonzero
+modulo $p$. In a square containing $H^2$ integer points we expect few solutions
+when $H^2<p$. The difficulty is uniformity in both translations. Writing
+$x=A+u$, $y=B+v$ makes $u,v$ small but leaves two potentially large linear
+terms in the equation for their product. We retain these coefficients as
+coordinates in a fixed family. The cost of the coefficients will be shared
+by many copies of the box, whereas each copy contributes its own divisibility
+by the modulus.
+
+Throughout, \Voj{} denotes the rational-point hypothesis in
+\S\ref{sec:height}. All upper bounds in Theorems~\ref{th:red}--\ref{th:graph}
+and Corollary~\ref{th:moment} are conditional on this hypothesis. Constants
+are uniform in the translations and the coefficients. For a finite set $S$
+of rational primes and a nonzero integer $z$ write
+\[
+ R_S(z)=\prod_{\substack{\ell\mid z\\\ell\notin S}}\ell .
+\]
+For $F\in\Z[u,v]$ at a point with $F\ne0$ put
+\[
+ D_F=\frac{|F|}{\gcd(F,F_u,F_v)}.
+\]
+Here $F_u,F_v$ denote the two formal partial derivatives. We take a positive
+gcd, so $D_F=1$ if both derivatives vanish. Equivalently $D_F$ is the least
+common multiple of the two positive reduced denominators of $F_u/F,F_v/F$.
+
+\begin{theorem}[Reduction to a plane curve]\label{th:red}
+Assume \Voj. Fix an integer $d\ge1$ and real $B\ge1$, $\xi>0$.
+Let $P\ge2$, $1\le U,W\le P^B$, and let $S$ be a finite set of primes
+with $\prod_{\ell\in S}\ell\le P^B$. Let $0\ne F\in\Z[u,v]$ have total
+degree at most $d$ and coefficients of absolute value at most $P^B$.
+There is a nonzero $Q\in\Q[u,v]$ of total degree $O_{d,B,\xi}(1)$
+vanishing at every integer pair satisfying
+\begin{equation}\label{eq:criterion}
+ |u|\le U,\quad |v|\le W,\quad F(u,v)\ne0,\quad
+ D_F(u,v)>UW P^\xi R_S(F(u,v)).
+\end{equation}
+\end{theorem}
+
+The set $S$ can vary with the data but is common to the points.
+Davidson and Wooley \cite[Lemma 2.3]{DW} give a one-variable estimate by
+a logarithmic derivative. Our proof adapts their argument to pairs, using
+one of three forms at each finite place. For the subsequent passage from a
+plane curve to integer polynomials we use their Lemma 2.2 in its full
+uniformity. Their paper is an unrefereed preprint of 15 December 2026.
+
+An interval of length $H$ will mean $H$ consecutive integers, with
+$H\in\Z_{\ge1}$. Let $I,J$ be any two such intervals. In particular
+they need not have the same initial point. For $m\ge2$ put
+\[
+ B_a(I,J;m)=\#\{(x,y)\in I\times J:xy\equiv a\pmod m\}.
+\]
+
+\begin{theorem}[Modular hyperbolas]\label{th:hyp}
+Assume \Voj. For every squarefree $m\ge2$ and $\gcd(a,m)=1$,
+\begin{equation}\label{eq:hyp}
+ B_a(I,J;m)\ll_\eps H^\eps(1+H^2/m)\qquad (1\le H\le m).
+\end{equation}
+In particular $B_a(I,J;p)\ll_\eps H^\eps$ for a prime $p$ and
+$1\le H<\sqrt p$.
+\end{theorem}
+
+The last assertion is Conjecture~1 in \cite[\S6]{CG}, with $M=H$ and
+$\lambda=a$ in the notation of that paper. Theorem~1 there gives
+$O_\eps(H^\eps(1+H^{4/3}p^{-1/3}))$ for general translations and
+$O_\eps(H^\eps(1+H^{3/2}p^{-1/2}))$ for equal translations.
+We make no assertion of the form \eqref{eq:hyp} for nonsquarefree moduli.
+A constant image after reduction modulo a prime need not specify its lifts.
+
+Write $e(z)=\exp(2\pi i z)$ and let $\bar x$ denote the inverse of $x$
+modulo the prime $p$ when it exists.
+
+\begin{corollary}[Weighted reciprocal fourth moment]\label{th:moment}
+Assume \Voj. Let $1\le H\le p$ and $D\subseteq I$ consist of integers
+prime to $p$. For arbitrary complex weights $w_x$,
+\begin{equation}\label{eq:moment}
+ \frac1p\sum_{j\bmod p}\left|\sum_{x\in D}w_x e(j\bar x/p)\right|^4
+ \ll_\eps H^\eps(1+H^2/p)\left(\sum_{x\in D}|w_x|^2\right)^2.
+\end{equation}
+\end{corollary}
+
+\begin{theorem}[Superelliptic congruences]\label{th:super}
+Assume \Voj. Fix $k,d\ge2$. For a prime $p\nmid k$ let
+$\bar f\in\F_p[X]$ have degree $d$ and no repeated geometric root.
+Then
+\begin{equation}\label{eq:super}
+ \#\{(x,y)\in I\times J:y^k\equiv\bar f(x)\pmod p\}
+ \ll_{k,d,\eps} H^\eps(1+H^2/p)\qquad (1\le H\le p).
+\end{equation}
+In particular the bound is $O_{k,d,\eps}(H^\eps)$ for $H\le\sqrt p$.
+\end{theorem}
+
+For $k=2$ this covers smooth Weierstrass cubics in odd characteristic and
+the corresponding hyperelliptic models of higher degree. Compare the
+unconditional bounds of Chang et al.\ \cite[Theorems 1, 2 and 4]{Chang}
+and, for cubics, \cite[Theorem 4]{KM}. Those estimates allow singular
+polynomials. The hypothesis $d\ge2$ here is essential. Already $y^k=x$
+has at least $\lfloor H^{1/k}\rfloor$ points in $[1,H]^2$.
+
+For $f\in(\Z/m\Z)[X]$ define
+\[
+ J_f(I,J;m)=\#\{(x,y)\in I\times J:y\equiv f(x)\pmod m\}.
+\]
+A different obstruction appears for these graphs. Their polynomial
+parametrisations survive reduction, and the way the parameter varies
+modulo prime powers matters.
+
+\begin{theorem}[Polynomial graphs]\label{th:graph}
+Assume \Voj. Let $m\ge2$, $d\ge2$, and let $f\in(\Z/m\Z)[X]$ have
+degree $d$ and unit leading coefficient. Then
+\begin{equation}\label{eq:graph}
+ J_f(I,J;m)\ll_{d,\eps} H^\eps\bigl(H^{1/d}+H/m^{1/d}\bigr)
+ \qquad(1\le H\le\sqrt m).
+\end{equation}
+For $d\ge3$ it follows that
+\begin{equation}\label{eq:optimal}
+ J_f(I,J;m)\ll_{d,\eps} H^{1/d+\eps}
+ \qquad(1\le H\le m^{1/(d-1)}).
+\end{equation}
+For these degrees no larger uniform exponent of $m$ in the range of
+\eqref{eq:optimal} is possible, and both terms in \eqref{eq:graph}
+are necessary in general when $d\ge4$. These obstructions are unconditional.
+\end{theorem}
+
+Kerr and Mohammadi ask for the largest exponent in the paragraph containing
+(4) on page 3 of the preprint \cite{KM}. They use arbitrary integer moduli,
+a leading coefficient coprime to the modulus and two independent translates.
+Their Theorems 2 and 3 take $d\ge2$. The latter obtains the range
+$H\le m^{2/(d^2+1)}$ for the bound in \eqref{eq:optimal}.
+For $d=2$ the second term of \eqref{eq:graph} is at most one in our
+range. We do not determine the largest range for quadratics.
+
+For intervals $(K,K+H]$ with real endpoints there are at most
+$\lceil H\rceil$ integers, exactly $H$ if $H$ is integral. One may round
+up and enlarge to equal lengths. If this crosses a range endpoint, split
+into at most two intervals in each coordinate of length at most
+$\lfloor H\rfloor$, enlarging shorter intervals if needed.
+For \eqref{eq:moment} split the sum accordingly, using
+$|z_1+z_2|^4\le8(|z_1|^4+|z_2|^4)$.
+This gives the same bounds for real lengths $H\ge1$.
+
+\section{A common denominator in two variables}\label{sec:height}
+
+\subsection{The precise hypothesis}
+
+Let $X/\Q$ be smooth, projective and geometrically integral. Let $D$ be
+a reduced divisor with geometric simple normal crossings, possibly empty,
+and $L$ a big line bundle. Fix a finite set $\Sigma$ containing the real
+place and a proper model with boundary outside a fixed finite enlargement
+$\Sigma_0$. Write $N^{(1)}_\Sigma(D,x)$ for the sum of $\log\ell$ over
+$\ell\notin\Sigma_0$ where $x$ reduces into the boundary. Each prime
+counts once, including at an intersection. Enlarging the fixed exclusions
+or changing the model costs $O(1)$. Heights are absolute logarithmic Weil
+heights, with the conventions of \cite[Chapter 2]{BG}.
+
+\smallskip
+\noindent\textbf{Hypothesis \Voj.}
+For every positive rational $\rho$ there is a proper closed subset
+$Z\supseteq D$ of $X$ over $\Q$ such that
+\begin{equation}\label{eq:V}
+ h_{K_X+D}(x)\le N^{(1)}_\Sigma(D,x)+\rho h_L(x)+O(1)
+ \qquad(x\in X(\Q)\setminus Z).
+\end{equation}
+All the displayed data and $\rho$ are fixed before $x$ varies.
+
+This is the required specialisation of Vojta's Conjecture~2.3
+\cite{V98}. Alternatively one may assume Theorem~A of the preprint
+\cite{OpenAI}. In its notation take $K=\Q$, $r=1$, $S=\Sigma$,
+$S_0=\Sigma_0$ and $A=L$. The field of the point is $\Q$ and its
+normalised log discriminant is zero. All our models in characteristic
+zero are smooth projective and geometrically integral. They are thus
+proper and integral, and the geometric crossing condition suffices.
+Present each height by a difference of heights of globally generated
+bundles with fixed generating sections, available by twisting with a
+high power of an ample bundle. The change to fixed adelic metrics costs
+$O(1)$. This checks the data in lines 223--284 of the cited source at
+commit \texttt{d8a83e95f2}. The set $S$ of Theorem~\ref{th:red} is
+charged explicitly in the counting function. No effectivity is required.
+
+\subsection{Fixing the family before taking powers}
+
+\begin{proof}[Proof of Theorem~\ref{th:red}]
+Index the coefficients by monomials of total degree at most $d$ and
+write $\mathcal F$ for the universal polynomial over their affine space
+$\AAf^N_\Q$. We prove the assertion on each closed irreducible subvariety
+$T$ of this space by Noetherian induction, allowing constants to depend
+on $T$. At the end the initial variety is fixed. We may discard the zero
+polynomial. Take a smooth dense open $U_0$ avoiding that point, and treat
+the complement by induction on its finitely many irreducible components.
+If this open has no rational point we have only the complement to treat.
+Otherwise it is geometrically integral. Indeed the geometric components
+of a smooth irreducible variety are disjoint and conjugate, and a rational
+point singles out a component fixed by Galois.
+
+Choose a smooth projective compactification $B_0$ of this open. We may
+shrink the open further, always reserving the complement for induction.
+Arrange that $E=B_0\setminus U_0$ is the support of a reduced divisor,
+also denoted $E$, and that a rational top form $\nu$ on $B_0$ is regular
+and nowhere zero on $U_0$. Fix an effective divisor $A$ supported on $E$
+bounding the poles of $\nu$. We use resolution and principalisation in
+characteristic zero, as in \cite[Theorems 1.0.1--1.0.3]{W}. For the
+compactification one can resolve the projective closure and principalise
+the complement, leaving $U_0$ unchanged. If any smaller open lacks rational
+points we again pass to its complement.
+
+For a coefficient point $b\in U_0(\Q)$ under consideration, its affine
+height is at most $B\log P+O_d(1)$. On the domain of the map to the
+compactification, fixed projective coordinates are ratios of polynomials
+on finitely many charts. Clearing denominators on each chart shows that
+every fixed height used on $B_0$ is $O_{T,d,B}(\log P)$. More precisely
+we fix constants $c_A,c_E\ge0$ such that
+\begin{equation}\label{eq:base}
+ h_A(b)\le c_A\log P+O(1),\qquad
+ N^{(1)}(E,b)\le c_E\log P+O(1).
+\end{equation}
+The latter follows from the height of $E$, since at good places each
+contact contributes at least $\log\ell$ and the other local heights are
+bounded below off $E$. Both constants have now been fixed independently
+of the number of copies. In dimension zero the open with a rational
+point is $\operatorname{Spec}\Q$. Take $\nu=1$ and $A=E=0$.
+
+Let $s\ge1$ be an integer. On
+\[
+ X_0=B_0\times(\PP^1\times\PP^1)^s
+\]
+mark the inverse image of $E$, all coordinate infinities, and the closures
+of the zero loci of $\mathcal F_i=\mathcal F(b,u_i,v_i)$ on the finite
+charts over $U_0$. Let $\pi:Y\to X_0$ be a projective log resolution
+with $D$ the reduced total inverse image of this union. Take $\pi$ to
+be an isomorphism over the unmarked open. The latter is a dense open of the geometrically integral $X_0$.
+Thus $Y$ is geometrically integral, and it is smooth by construction.
+No diagonal needs to be removed. Write $q:Y\to B_0$ for the projection.
+A tuple of the points in \eqref{eq:criterion}, with repetitions allowed,
+lifts uniquely to $y\in(Y\setminus D)(\Q)$ above $b$.
+
+\subsection*{Lower bound at every place}
+
+Consider the bundle $\cL=\omega_Y(D)\otimes q^*\mathcal O(A)$ and its
+rational section
+\[
+ \omega=\nu\wedge\bigwedge_{i=1}^s(\dd u_i\wedge\dd v_i)
+\]
+tensored with the canonical rational section of $q^*\mathcal O(A)$.
+We suppress pullbacks and this same tensor factor in all the forms below.
+The value $\omega(y)$ is nonzero. For fixed adelic metrics,
+\[
+ h_{K_Y+D}(y)+h_A(b)=-\sum_w\log\|\omega(y)\|_w+O_s(1).
+\]
+Here and below errors indexed by $s$ may also depend on the fixed stratum,
+the fixed degrees and the chosen models. Independence from the choice of a
+nonzero rational fibre vector follows from the product formula.
+
+At a finite place choose for each $i$ one of
+\begin{equation}\label{eq:forms}
+ \dd u_i\wedge\dd v_i,\qquad
+ \dd\log\mathcal F_i\wedge\dd v_i,\qquad
+ \dd u_i\wedge\dd\log\mathcal F_i .
+\end{equation}
+On the inverse image of the finite coordinate charts these $3^s$ top
+forms are regular sections of $\cL$. Indeed the base poles are cleared
+by $q^*A$, and every zero and pole of $\mathcal F_i$ is supported on $D$
+after pullback. Locally the logarithmic derivative is the sum of a regular
+form and integral multiples of logarithmic differentials of local boundary
+equations. Ordinary coordinate differentials are regular on these charts.
+These assertions spread out over the integers with finitely many primes
+inverted, by choosing all models and sections together. At a good prime
+the integral affine coordinates of the point and properness put its
+section in the indicated charts over $\Z_\ell$, giving norm at most one.
+
+At each of the remaining finite primes the set
+\[
+ \pi^{-1}\bigl(B_0(\Q_\ell)\times(\Z_\ell^2)^s\bigr)
+ \ \subset Y(\Q_\ell)
+\]
+is compact and avoids the inverse images of the coordinate infinities.
+It may meet the other boundary components. Regularity in the logarithmic
+bundle on this whole set bounds the norms of \emph{all} the above
+sections by a common constant $C_\ell\ge1$. Use $C_\ell=1$ elsewhere.
+In particular there is no bound imposed on the depth of approach to a
+zero of $\mathcal F_i$.
+
+In the wedge with $\nu$, all coefficient differentials disappear. At $y$
+the three choices in \eqref{eq:forms} multiply the original section by
+$1,F_u/F,F_v/F$, respectively, for that pair. Choose a largest
+$\ell$-adic absolute value. If a numerator vanishes its ratio is zero
+and is never needed. With $z_i=(u_i,v_i)$ the maximum is exactly
+$\ell^{\ord_\ell D_F(z_i)}$, by the definition of the gcd. Hence
+\begin{equation}\label{eq:finite}
+ -\sum_{\ell<\infty}\log\|\omega(y)\|_\ell
+ \ \ge\ \sum_{i=1}^s\log D_F(z_i)-O_s(1).
+\end{equation}
+The error includes $\sum_\ell\log C_\ell$ and the gain includes even the
+excluded model primes.
+
+At the real place use for each coordinate $z$ the form $\dd z$ on
+$|z|\le1$ and $\dd\log(1/z)$ on $|z|\ge1$, the latter region including
+infinity in its compactification. The first region avoids infinity and
+the second avoids zero, where an unmarked pole could otherwise occur.
+The $4^s$ choices thus have bounded norm on their respective compact
+inverse images. In the second chart $\dd z=-z\,\dd\log(1/z)$.
+Since $U,W\ge1$ this gives
+\begin{equation}\label{eq:real}
+ -\log\|\omega(y)\|_\infty\ge-s\log(UW)-O_s(1).
+\end{equation}
+
+\subsection*{Truncated contact and the exceptional set}
+
+Put $R_*=\sum_i\log R_S(F(z_i))$. From
+\eqref{eq:base}, \eqref{eq:finite}, \eqref{eq:real} and the strict
+inequalities \eqref{eq:criterion} we obtain
+\begin{equation}\label{eq:low}
+ h_{K_Y+D}(y)\ge R_*+(s\xi-c_A)\log P-O_s(1).
+\end{equation}
+Enlarge the fixed exclusions to ensure compatibility of the resolution,
+the boundary, the projection, and the universal polynomial with reduction.
+At a remaining prime with $b$ reducing into $U_0$ all coefficients
+specialise regularly and the pairs are integral. If none of the values
+reduces to zero, the image is off the marked locus, so the lift cannot
+meet $D$. Therefore
+\begin{align}
+ N^{(1)}_\Sigma(D,y)
+ &\le N^{(1)}(E,b)+\sum_{\ell\in S}\log\ell+R_*+O_s(1)\notag\\
+ &\le R_*+(c_E+B)\log P+O_s(1).\label{eq:high}
+\end{align}
+Each prime in $S$ and each contact with $E$ is charged at most once for
+the whole tuple. This distinguishes the two shared costs from $R_*$.
+
+Use for $L$ the pullback by $\pi$ of an ample bundle on $X_0$ given by
+the product embedding. It is big by birationality, and
+$h_L(y)\le c_s\log P+O_s(1)$ from the bounds on the base and the
+coordinates. First choose $s$ with $s\xi>c_A+c_E+B+2$. Then take
+positive rational $\rho$ with $\rho c_s<1$. Comparing \eqref{eq:low}
+and \eqref{eq:high} in \eqref{eq:V} forces all these tuples into one
+fixed proper closed subset $Z$ of $Y$ for large $P$. All choices are
+uniform on the stratum.
+
+As $\pi$ is proper, $\pi(Z)$ is closed, and its dimension is strictly
+less than that of $X_0$. The locus of $b$ for which its fibre has
+dimension $2s$ is closed by upper semicontinuity for the proper projection
+and is proper by the generic fibre dimension. These are exactly the
+fibres containing the whole product. Intersect this locus with $U_0$
+and reserve its closure in $T$ for induction. Elsewhere, on finitely
+many affine base charts take finite defining equations for $\pi(Z)$
+on the affine product. At least one specialises to a nonzero polynomial
+in the $s$ pairs, of degree bounded uniformly by some $r\ge1$.
+It vanishes on $\mathcal P^s$, where $\mathcal P$ is the set in
+\eqref{eq:criterion}.
+
+Let $V_r$ be the space of bivariate polynomials of total degree at most
+$r$. If evaluation $V_r\to\Q^{\mathcal P}$ were injective, its $s$-fold
+tensor power would be injective too, since the ground ring is a field.
+The latter map evaluates on $\mathcal P^s$ all polynomials of degree
+at most $r$ in each pair, including the nonzero polynomial just found.
+This contradiction gives the required equation. An empty set admits the
+constant equation $Q=1$. For bounded $P$ use the product of $u-j$
+over integers $|j|\le P^B$. A zero-dimensional stratum with a rational
+point has no further nonempty proper closed subset. Taking maxima over
+the finitely many induction steps proves the assertion.
+\end{proof}
+
+\section{From a box to polynomial images}\label{sec:pieces}
+
+We state the second input explicitly to keep track of the parameter that
+carries the small power loss.
+
+\begin{lemma}[Davidson--Wooley {\cite[Lemma 2.2]{DW}}]\label{le:dw}
+Assume \Voj. Fix $r\ge1$ and $B>0$. Let $\mathcal P$ be any set of
+distinct integral points on an affine plane curve of degree at most $r$,
+with both coordinates of absolute value at most $P^B$, $P\ge2$.
+For each $\eta>0$ there is a partition into $O_{r,B,\eta}(P^\eta)$
+sets, each a singleton or of the form
+\[
+ \{(V(t),N(t)):t\in T\},\qquad
+ V,N\in\Z[t],\quad \deg V,\deg N\le r,\quad T\subseteq\Z .
+\]
+In the second case the map is birational onto a component of the curve.
+All coefficients and parameters have absolute value at most $P^{O_{r,B}(1)}$.
+\end{lemma}
+
+The curve can vary without a coefficient bound. We only use the partition,
+integrality and the degree bounds. In particular $T$ need not be an
+interval. Appendix~\ref{sec:dw} records details about the use of the
+rational-point hypothesis in this input.
+
+\begin{lemma}[Two choices of scale]\label{le:box}
+Assume \Voj. Let $m\ge2$ and $2\le H\le\sqrt m$. In a translated
+$H$ by $H$ box let $\mathcal P$ be a set of integer points. Suppose
+that for each subbox, in local coordinates starting at $1$ in each
+direction, there are a nonzero integral polynomial $F$ of bounded
+degree and a finite set of primes $S$ such that
+\begin{equation}\label{eq:cert}
+ F(z)\ne0,\qquad mR_S(F(z))\le D_F(z)
+\end{equation}
+at the points of $\mathcal P$ in the subbox. Suppose that the absolute
+coefficients and $\prod_{\ell\in S}\ell$ are at most $m^C$ with $C$
+fixed. For any $\eta>0$ one can partition $\mathcal P$ into
+$O(H^\eta)$ pieces as in Lemma~\ref{le:dw} in local coordinates,
+with a fixed degree bound depending only on $\eta,C$ and the initial
+degree bound. Adding back the translations preserves degrees and
+integrality.
+\end{lemma}
+
+\begin{proof}
+Take $0<\tau<\min(1/2,\eta/3)$ and subdivide each side into intervals
+of at most $L=\lfloor H^{1-\tau}\rfloor$ integers. There are
+$O(H^{2\tau})$ subboxes. For Theorem~\ref{th:red} use $P=m$, $U=W=L$,
+$\xi=\tau/2$ and $B=\max(C,1)$. Then
+\[
+ L^2m^\xi\le (H^2)^{1-\tau}m^{\tau/2}\le m^{1-\tau/2}<m.
+\]
+Thus \eqref{eq:cert} furnishes an equation of bounded degree in each
+nonempty subbox. A nonzero constant cannot vanish there. Now use
+Lemma~\ref{le:dw} with $P=H$, $B=1$ and exponent $\eta-2\tau$.
+This step costs a power of the side length even when $m$ is arbitrarily
+large compared to $H$.
+\end{proof}
+
+A sufficient test for \eqref{eq:cert} is useful. Suppose $m\mid F(z)\ne0$,
+all prime divisors of $m$ belong to $S$, and at every prime of $m$ at
+least one partial is a unit. Suppose also that every prime dividing
+$\gcd(F,F_u,F_v)$ at $z$ belongs to $S$. Then $m\mid D_F$ with all its
+prime powers, and $R_S(F)$ divides $D_F$ coprimely to $m$.
+This proves the test.
+
+We shall also use two elementary counting facts. Write $\omega(n)$ for
+the number of distinct prime divisors of $n$. For $C\ge1$ and $\delta>0$,
+\begin{equation}\label{eq:omega}
+ C^{\omega(n)}\ll_{C,\delta} n^\delta .
+\end{equation}
+Indeed $C\le\ell^\delta$ outside a fixed finite set of primes, each of
+which contributes at most one factor $C$. Second, a bound $O_\eps(H^\eps)$
+for squares of side $H\le\sqrt m$ gives $O_\eps(H^\eps(1+H^2/m))$
+for $1\le H\le m$. If $H>\sqrt m$, cover each side by
+$\lceil H/\lfloor\sqrt m\rfloor\rceil$ intervals, enlarging the last as
+necessary. Use $\lfloor\sqrt m\rfloor\ge\sqrt m/2$ and sum the bounds.
+
+\section{Hyperbolas and reciprocal sums}
+
+\begin{proof}[Proof of Theorem~\ref{th:hyp}]
+The side $H=1$ is immediate. By the preceding covering argument we may
+take $2\le H\le\sqrt m$. For a subbox write $x\equiv A+u$,
+$y\equiv B+v\pmod m$ with $0\le A,B<m$. Take the representative
+$-m<C<0$ of $a$ and put
+\[
+ F=(u+A)(v+B)-C,\qquad S=\{\ell: \ell\mid mC\}.
+\]
+Then $F>0$, its coefficients have size $O(m^2)$ and the product of
+the primes in $S$ is at most $m^2$. At a solution, both partials are
+units modulo $m$. A common divisor of $F$ and the partials divides
+$C$. Thus \eqref{eq:cert} holds. Apply Lemma~\ref{le:box} with
+$\eta=\eps/2$, and fix a nonsingleton piece of degree bound $r$.
+
+For each $\ell\mid m$ the relevant parameter values are roots modulo
+$\ell$ of
+\[
+ (V(t)+A)(N(t)+B)-C .
+\]
+If this polynomial is nonzero over $\F_\ell$, it has at most $2r$
+roots, hence at most $2r$ image pairs. If it is zero as a polynomial,
+both factors are units in $\F_\ell[t]$ because $C\ne0$ in $\F_\ell$.
+Both are constant, giving a single image pair, regardless of how many
+parameter classes occur.
+
+Choose a squarefree divisor $m'$ of $m$ as follows. For $m\le H^4$
+use $m'=m$. For $m>H^4$ use a single prime divisor exceeding $H^2$
+if one exists. Otherwise multiply divisors one prime at a time, without
+repetition, stopping at the first product greater than $H^2$.
+The product is at most $H^4$. In all cases $m'\ge H^2$ and either
+$m'\le H^4$ or $m'$ is prime. The Chinese remainder theorem bounds the
+number of image pairs modulo $m'$ by $(2r)^{\omega(m')}$. Reduction
+modulo $m'$ is injective on the original box since differences in each
+coordinate have absolute value less than $H\le m'$. By \eqref{eq:omega}
+with $\delta=\eps/8$, or directly for a single prime, this costs
+$O_{r,\eps}(H^{\eps/2})$ per piece. Singletons satisfy the same bound.
+Summing over all pieces proves \eqref{eq:hyp}.
+\end{proof}
+
+\paragraph{Rectangles.}
+The argument also gives $O_\eps(\max(H_1,H_2)^\eps)$ if $H_1H_2\le m$
+for squarefree $m$. Put $H=\max(H_1,H_2)$ and split each side into
+lengths at most $\lfloor H_i^{1-\tau}\rfloor$. Their product is at most
+$m^{1-\tau}$, so use these two lengths as $U,W$ in the proof of
+Lemma~\ref{le:box}. The number of pieces has the same bound.
+In the divisor selection above one needs only $m'\ge H$, which holds
+also when $m'=m$ in this range.
+
+\begin{proof}[Proof of Corollary~\ref{th:moment}]
+For $c\in\F_p$ let
+\[
+ \mathcal D_c=\{(x,y)\in D^2:\bar x+\bar y=c\},\qquad
+ A_c=\sum_{(x,y)\in\mathcal D_c}w_xw_y,\qquad
+ E=\sum_{x\in D}|w_x|^2 .
+\]
+Squaring the exponential sum before taking its absolute square and
+using additive orthogonality identifies the left side of
+\eqref{eq:moment} with $\sum_c|A_c|^2$.
+
+For $c=0$ we have $y\equiv-x\pmod p$. As $H\le p$, the two
+coordinate projections of $\mathcal D_0$ are injective. Cauchy--Schwarz
+therefore gives $|A_0|\le E$, also in characteristic two. For $c\ne0$
+the equation is equivalent for units to
+\[
+ (x-c^{-1})(y-c^{-1})\equiv c^{-2}\pmod p .
+\]
+Translating both intervals by an integer representative and applying
+Theorem~\ref{th:hyp} bounds $\#\mathcal D_c$ by
+$O_\eps(H^\eps(1+H^2/p))$. Hence
+\[
+ \sum_{c\ne0}|A_c|^2
+ \le \max_{c\ne0}\#\mathcal D_c
+        \sum_{c\ne0}\sum_{(x,y)\in\mathcal D_c}|w_x|^2|w_y|^2
+ \le \max_{c\ne0}\#\mathcal D_c\, E^2 .
+\]
+Since $H^\eps(1+H^2/p)\ge1$, this also absorbs the zero fibre.
+\end{proof}
+
+\section{Superelliptic curves}\label{sec:super}
+
+\begin{proof}[Proof of Theorem~\ref{th:super}]
+It suffices to treat $2\le H\le\sqrt p$, since a singleton box is
+harmless and the covering argument after Lemma~\ref{le:box} applies.
+For fixed $k,d$, primes at most $\max(k,d)$ could also be handled by
+the trivial bound $H^2$ with an enlarged constant.
+
+In local coordinates write $x\equiv A+u$, $y\equiv B+v$ with
+$0\le A,B<p$. Lift $\bar f(X+A)$ to $g(X)$ with coefficients in
+$[0,p-1]$. Put
+\[
+ f(X)=g(X)-(d+1)p^{d+1},\quad
+ F(u,v)=(v+B)^k-f(u),\quad R=\res(f,f').
+\]
+For $1\le u\le p$ we have $g(u)<(d+1)p^{d+1}$, so $F>0$.
+The resultant $R$ is nonzero modulo $p$ by separability and the
+nonvanishing of the leading coefficient modulo $p$. Even if the degree
+of $f'$ drops on reduction, the padded resultant acquires only a power
+of that leading coefficient. Equivalently use the determinant of
+$(a,b)\mapsto af+bf'$ for $\deg a<d-1$, $\deg b<d$ in the space
+of polynomials of degree $<2d-1$. Modulo $p$ the kernel is zero since
+$f\mid b$ there. The determinant formula also gives
+$0<|R|\le p^{O_d(1)}$, and the coefficients of $F$ are bounded by
+$p^{O_{k,d}(1)}$.
+
+Take $S$ to consist of the primes dividing $kpR$. A common prime
+factor of $F,-f'(u),k(v+B)^{k-1}$ either divides $k$ or divides
+$v+B$, $f(u)$ and $f'(u)$, hence $R$ by the resultant identity.
+In particular $p$ cannot divide both partials at a solution.
+This proves \eqref{eq:cert} with $m=p$. Apply Lemma~\ref{le:box} with
+$\eta=\eps$. On a polynomial piece of degree at most $r$ put
+$U=V+A$ and $W=N+B$, now reduced modulo $p$. If
+\[
+ W^k-\bar f(U)
+\]
+is a nonzero polynomial, there are at most $r\max(k,d)$ parameter
+classes. Each yields at most one image in the box.
+
+Suppose instead that $W^k=\bar f(U)$ identically. If $U$ is constant
+then $W$ is constant. Otherwise factor $\bar f$ over
+$\overline{\F}_p$. The nonconstant factors $U-\alpha$ for its distinct
+roots $\alpha$ are pairwise coprime. Unique factorisation makes each
+a $k$-th power after absorbing constants. For two distinct roots
+$\alpha_1,\alpha_2$ write $U-\alpha_i=g_i^k$. Then
+\[
+ \prod_{\zeta^k=1}(g_1-\zeta g_2)
+   =g_1^k-g_2^k=\alpha_2-\alpha_1\ne0.
+\]
+Every factor is a nonzero constant. Since $p\nmid k$ and $k\ge2$,
+there is a root of unity different from $1$. Subtracting the two
+corresponding linear combinations makes $g_2$ and then $g_1$
+constant, a contradiction. In the constant case there is just one
+image by injectivity modulo $p$. Summing proves \eqref{eq:super}.
+\end{proof}
+
+For use without an algebraic closure there is also a derivative argument
+when $p>r$ (smaller primes are bounded in terms of the fixed parameters).
+If $U$ is nonconstant, $U'\ne0$. Separability gives
+$\gcd(W,\bar f'(U))=1$ by substitution into a B\'ezout identity.
+Differentiation of the polynomial identity gives $W^{k-1}\mid U'$.
+But $k\deg W=d\deg U$ and $(k-1)d\ge k$, so
+$(k-1)\deg W\ge\deg U>\deg U'$. This is impossible.
+
+\section{Polynomial graphs over residue rings}\label{sec:graph}
+
+\subsection{Clustering and a real bound}
+
+In the following lemma valuations of rational integers are normalised by
+$\ord_\ell\ell=1$. In particular the result allows a leading coefficient
+which is far from a unit.
+
+\begin{lemma}\label{le:cluster}
+Let $G\in\Z[t]$ have degree $n\ge1$ and leading coefficient $\gamma$.
+Let $\ell$ be prime, $e\ge1$, and
+\[
+ j=\max\bigl(0,\lceil(e-\ord_\ell\gamma)/n\rceil\bigr).
+\]
+All integer solutions of $\ell^e\mid G(t)$ occupy at most $n$ classes
+modulo $\ell^j$. Also the integer solutions of $|G(t)|\le H$ number at
+most
+\[
+ n\bigl(1+2(H/|\gamma|)^{1/n}\bigr)\qquad(H>0).
+\]
+\end{lemma}
+
+\begin{proof}
+The first assertion is immediate for $j=0$. Otherwise, in
+$\overline{\Q}_\ell$ factor $G=\gamma\prod_{i=1}^n(t-\alpha_i)$,
+repeating roots according to multiplicity. For each solution at least
+one root has
+\[
+ \ord_\ell(t-\alpha_i)\ge(e-\ord_\ell\gamma)/n
+\]
+with the usual infinite value at zero. Two integers attached to the
+same root have difference of valuation at least this large by the
+ultrametric inequality, hence at least $j$ by integrality. For the
+second assertion factor instead over $\mathbb C$. One of the distances
+is at most $(H/|\gamma|)^{1/n}$. The real points in the corresponding
+disc lie in an interval of length at most twice this radius.
+\end{proof}
+
+Here is an elementary version giving the same exponents, useful for
+checking the local argument without extending valuations.
+If $e>\ord_\ell\gamma+n(j-1)$ and $j\ge1$, choose a solution $t_0$
+and divide $G(t)-G(t_0)$ by $t-t_0$ in $\Z[t]$. For a solution in
+any other class, the quotient is divisible by $\ell^{e-(j-1)}$.
+Its leading coefficient is unchanged and the strict inequality holds
+with $n-1$ in place of $n$. Induction, with no solutions for a constant
+of valuation less than the required exponent, gives the claim.
+Over the reals the same division shows that among $n+1$ distinct
+integer arguments with $|G(t)|\le H$ some two are at distance
+at most $2(H/|\gamma|)^{1/n}$. Indeed if all distances exceed $L>0$
+then the quotient at the remaining arguments is bounded by $2H/L$,
+and induction yields $|\gamma|\le H(2/L)^n$. One can take $L$
+strictly between the stated threshold and the minimum distance.
+A maximal separated subset now covers the integer arguments by
+at most $n$ intervals of radius $2(H/|\gamma|)^{1/n}$.
+
+\subsection{Proof of the upper bound}
+
+\begin{proof}[Proof of \eqref{eq:graph}]
+Take $2\le H\le\sqrt m$, the case $H=1$ being immediate.
+For a subbox write $x=A+u$, $y=B+v$. Lift $f(X+A)-B$ to a polynomial
+with coefficients in $[0,m-1]$ and add $2m$ to its constant term.
+Call the result $g$. Its degree is $d$ and its leading coefficient $c$
+satisfies $\gcd(c,m)=1$. Then $F=g(u)-v>0$ on the box,
+$F_v=-1$, and \eqref{eq:cert} holds with $S$ the prime divisors of $m$.
+Apply Lemma~\ref{le:box} with $\eta=\eps/2$. Fix a piece with integer
+polynomials $V,N$ of degrees bounded by $r$, and consider only parameters
+which give points in the piece.
+
+If $V$ is constant, $v$ is determined modulo $m$ and its interval
+contains at most one representative. If either polynomial has degree
+$s\ge d$, its leading coefficient has absolute value at least one,
+and its values lie in $[1,H]$. The real estimate in
+Lemma~\ref{le:cluster} gives $O_r(H^{1/d})$ parameters.
+It remains to consider
+\[
+ 1\le a=\deg V<d,\qquad \deg N<d,\qquad b=\lc(V)\ne0 ,
+\]
+where $N=0$ is also allowed. Then $G=g(V)-N$ has degree $ad$ and
+leading coefficient $cb^d$, and $m\mid G(t)$ for every parameter in
+the piece.
+
+If $m\le H^{2d}$ set $m'=m$. Otherwise take as $m'$ a single prime
+divisor $>H^d$ if available. If none exists, multiply the prime factors
+of $m$ \emph{with multiplicity} up to and including the first product
+exceeding $H^d$. Then $H^d<m'\le H^{2d}$. Thus $m'\mid m$, and
+\begin{equation}\label{eq:cost}
+ (ad)^{\omega(m')}\ll_{d,\eps}H^{\eps/2}
+\end{equation}
+by \eqref{eq:omega} with $\delta=\eps/(4d)$ or by the single-prime case.
+
+For $\ell^e\Vert m'$ put
+\begin{equation}\label{eq:j}
+ j_\ell=\max\left(0,\left\lceil\frac{e-d\ord_\ell b}{ad}\right\rceil\right),
+ \qquad M=\prod_{\ell\mid m'}\ell^{j_\ell}.
+\end{equation}
+As $\ell\nmid c$, Lemma~\ref{le:cluster} and the Chinese remainder
+theorem give at most $(ad)^{\omega(m')}$ classes for $t$ modulo $M$.
+The zero exponents cost only a single class, also when $M=1$. For
+each such $\ell$ one has $e\le d\ord_\ell b+ad j_\ell$, hence
+\begin{equation}\label{eq:leading}
+ m'\mid b^d M^{ad},\qquad |b|M^a\ge (m')^{1/d}.
+\end{equation}
+The gain in the leading coefficient compensates exactly for the loss
+of congruence information at primes dividing $b$.
+
+In a fixed class write $t=t_0+Mz$. The polynomial $V(t_0+Mz)$ in $z$
+has leading coefficient $bM^a$. By \eqref{eq:leading} and
+Lemma~\ref{le:cluster}, the number of possible integers $z$ is
+\[
+ \ll_d 1+\left(\frac{H}{(m')^{1/d}}\right)^{1/a}.
+\]
+This is bounded in terms of $d$ when $m'\ne m$, since then $m'>H^d$.
+For $m'=m$ it is $O_d(1+H/m^{1/d})$ by considering whether
+$H/m^{1/d}$ is below or above one. Multiplying by \eqref{eq:cost},
+including the earlier cases and summing over pieces proves
+\eqref{eq:graph}.
+\end{proof}
+
+\subsection{The threshold and its sharpness}
+
+For $d\ge3$ and $H^{d-1}\le m$ we have $H^2\le m$ and
+$H/m^{1/d}\le H^{1/d}$. This proves \eqref{eq:optimal}.
+
+To see the obstruction without any hypothesis, let $r\ge2$ be an
+integer, $m=r^d$, $f(X)=X^d$, $I=[1,H]\cap\Z$ and
+$J=[0,H-1]\cap\Z$. Each multiple of $r$ in $I$ gives a solution with
+$y=0$. Thus
+\begin{equation}\label{eq:sharp}
+ J_f(I,J;r^d)\ge\lfloor H/r\rfloor .
+\end{equation}
+For any proposed exponent $\alpha>1/(d-1)$ choose
+$1/(d-1)<\beta<\min(\alpha,1)$ and take $H=\lfloor m^\beta\rfloor$.
+As $r$ tends to infinity, \eqref{eq:sharp} is
+$\gg H^{1-1/(d\beta)}$. The difference
+$1-1/(d\beta)-1/d$ is positive. Taking $\eps$ smaller than this
+difference contradicts the proposed uniform estimate. This proves
+optimality, including for $d=3$ where the counterexamples to a
+larger exponent are beyond the square-root range.
+
+For the necessity of both terms \emph{within} the square-root range,
+one must distinguish degrees. Taking $I=J=[1,H]\cap\Z$ and $f=X^d$
+gives $\lfloor H^{1/d}\rfloor$ exact solutions for any $m$, so one
+can make $H/m^{1/d}$ arbitrarily small. For $d>3$ choose
+$1/(d-1)<\beta<1/2$ in the preceding construction. It forces the
+second term to dominate by a power of $H$. For $d=3$ the two terms
+can be equal at $H=\sqrt m$, but the second never exceeds the first
+in \eqref{eq:graph}. The first term alone then suffices up to a factor
+of two. For $d=2$ it also suffices. This completes the proof of
+Theorem~\ref{th:graph}.
+
+\begin{remark}[Two direct consequences of Davidson--Wooley]
+Conjecture~1.8 in \cite{Cl} follows under \Voj{} from
+Lemma~\ref{le:dw}. The top homogeneous part has no rational linear
+factor. A nonconstant polynomial parametrisation of a component,
+using the larger coordinate degree, would give a rational projective
+zero of that part by taking the top coefficient, hence a linear factor.
+Only singletons remain. Also for fixed $h\ge1$, $0<\delta<1$ and
+$a$ a unit modulo $m$, the roots of $x^h\equiv a\pmod m$ in any
+interval of length at most $m^{1-\delta}$ number $O_{h,\delta}(1)$
+by \cite[Lemma 2.3]{DW}. Indeed take $G(t)=(A+t)^h-a$ with
+$0\le A<m$ and $-m<a<0$ representing the shift and the unit.
+Omit the primes of $mha$ from the radical. Outside them a prime of
+$G(t)$ cannot divide $G'(t)$, while at primes of $m$ the loss from
+$G'$ divides $h$. Thus $\den(G'/G)\ge(m/h)R_S(G)$ at solutions.
+Use $P=m$, $T=m^{1-\delta}$ and $\xi=\delta/2$ there, treating bounded
+$m$ separately. We claim neither consequence as a new result.
+\end{remark}
+
+\appendix
+\section{Details on the parametrisation input}\label{sec:dw}
+
+We record how several local details in the proof of Davidson and Wooley
+\cite[pp.~7--11]{DW} work with precisely \Voj. We follow their notation
+in this appendix, so that $m$ now denotes the number of factors.
+Their initial B\'ezout and minors argument bounds the height of an
+irreducible component containing more points than the square of its degree.
+It suffices to mark a smooth rational point. On strata of the marked
+parameter space the normalisation and the genus-zero or Weierstrass
+coordinates used there are given by fixed maps. This gives logarithmic
+heights $O_{r,B}(\log P)$ before any small power loss is chosen.
+
+For genus at least two, the correlation theorem of Caporaso, Harris and
+Mazur \cite[Theorem 1.3]{CHM} gives the target of general type and the
+dominant rational map over the original field. Their fixed-field argument
+for Theorem~1.1 therefore needs weak Lang only over $\Q$. On a smooth
+projective model, \eqref{eq:V} with empty boundary, $L=K_X$ and
+$\rho=1/2$ bounds the canonical height off a proper closed set.
+Write a positive multiple of the big canonical class as ample plus
+effective. Off the effective support Northcott's theorem gives finiteness,
+hence non-density in positive dimension.
+
+In genus one, write $y^2=x^3+ax+b$ and $\Delta=-4a^3-27b^2$.
+For $12\mid m$ the form used by Davidson and Wooley is
+\[
+ \Delta^{m/12}\nu\wedge\bigwedge_{i=1}^m\dd x_i/y_i .
+\]
+On the smooth base open the small diagonal has codimension $m-1$,
+so the exceptional divisor $F$ of its blow-up has coefficient $m-2$.
+The boundary $D$ comes solely from the base complement. At a vertical
+divisorial valuation pass temporarily to the splitting extension and
+adjoin square roots of root differences. Take $c^2=e_2-e_1$ with
+valuation minimal among differences, and $v=(e_3-e_1)/c^2$. Then
+$v,1-v$ are integral. The change $x=e_1+c^2X$, $y=c^3Y$ cancels
+$c^m$ from $\Delta^{m/12}$, since wedging with $\nu$ kills base
+differentials. The Legendre cubic $Y^2=X(X-1)(X-v)$ has smooth
+infinity and at worst a node. Its differential is regular at smooth
+points, using the alternative expression from implicit differentiation
+at a simple root. At infinity in the chart $s=X/Y$, $t=Z/Y$ one has
+$t=s^3$ times a unit, so $\dd s-s\,\dd t/t$ is regular.
+At a node remove the remaining unit factor by an \'etale square root.
+For the colliding roots $a_1,a_2$ put
+$W^2=(X-a_1)(X-a_2)$, $L=X-(a_1+a_2)/2$. Modulo base differentials
+\[
+ \dd X/W=\dd\log(L+W),\qquad
+ (L+W)(L-W)=(a_1-a_2)^2/4\ne0 .
+\]
+Only one copy of the logarithmic differential of a local uniformiser
+can occur in the top wedge. The pole bound descends because the order
+of a top form plus one multiplies by the ramification index in this
+characteristic-zero divisorial calculation. This justifies the vertical
+part of \cite[(2.3)]{DW} after clearing the fixed base poles.
+
+In particular the costs of the base poles and of truncated contact
+with $D$ have coefficients of $\log P$ independent of $m$. If distinct
+points coincide after good reduction at $\ell$, the diagonal ideal
+pulls back into $(\ell)$ and gives local height at least $\log\ell$
+for $F$. Its effective section is bounded in norm at the fixed bad
+places and at infinity, so $h_F\ge\log\ell-O_m(1)$. For
+$\theta=\eta/4$, the interval $(P^\theta,2P^\theta)$ contains such
+a good prime for large $P$, in the sense that one first chooses a
+prime of good reduction there and then groups points by reduction.
+Here the product of the excluded primes is bounded by a fixed power
+of $P$ times a constant, by the height of the base boundary and the
+nonzero discriminant. Thus only boundedly many primes in that
+interval can be excluded. The $O(P^{2\theta})$ groups given by reduction in the projective plane are
+sufficient. In fact (2.4) of \cite{DW} bounds $(m-2)h_F$ by
+$C\log P+O_m(1)$ off the exceptional set with $C$ independent of $m$.
+Choosing $(m-2)\theta>C$ and then the loss in \eqref{eq:V} small forces the
+distinct tuples of each group into the fixed exceptional locus.
+After removing the point at infinity, multiplication of a nonzero
+fibre equation by $\prod_{i<j}(x_i-x_j)$ preserves nonvanishing on
+the product as a function. It kills repeated tuples and may also
+kill pairs of opposite points. Its pole degree in each variable is
+bounded, so tensor evaluation gives a bounded group size off the
+proper base locus handled by induction.
+
+For genus zero with at least two geometric points at infinity the
+resultant and ideal-divisor argument in \cite[p.~10]{DW} uses two
+nonproportional linear forms in primitive parameters. Their values
+generate ideal divisors of a bounded-height integer in a field of
+bounded degree. For each ideal the possible generators differ by units.
+The upper bounds on conjugates give lower bounds too by the nonzero
+integral norm. Northcott separates distinct logarithmic unit vectors
+uniformly in bounded degree and bounds the torsion, giving only a
+power of $\log P$ per ideal.
+
+With one point at infinity the two rational coordinate polynomials
+can be made integral simultaneously. In the maximal balls of
+\cite[pp.~10--11]{DW}, write $c_{h,j}$ for the nonzero Taylor
+coefficients of positive order $j$ of either coordinate $h$ at a
+chosen parameter $t_0$ in the group. Unless the image is a singleton,
+\[
+ e_\ell=\max_{h,j}\lceil-\ord_\ell(c_{h,j})/j\rceil,\qquad
+ w=\prod_\ell\ell^{e_\ell}\in\Q_{>0}.
+\]
+Negative exponents cause no problem. Each original $(t-t_0)/w$ is
+integral at every finite place and hence in $\Z$, as are the coefficients
+after substitution. Also $\sum_\ell |e_\ell|\log\ell=O_{r,B}(\log P)$
+by summing the absolute valuations of the finitely many coefficients.
+The parameter subset records just the original points in the group.
+If both coordinates were constant one would use a singleton.
+
+\paragraph{Scope of verification.}
+The two inputs for the arithmetic implications are
+Theorem~\ref{th:red} and Lemma~\ref{le:dw}. The companion Lean statements
+take those inputs as explicit hypotheses. The geometry in
+\S\ref{sec:height} and the cited parametrisation theorem are outside
+the formal proof.
+
+\clearpage
+\begingroup
+\raggedright
+\bibliographystyle{plain}
+\bibliography{refs}
+\endgroup
+\end{document}

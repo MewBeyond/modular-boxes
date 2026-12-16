@@ -1,0 +1,415 @@
+PASS source scan including comments (36 files)
+Lean 4.24.0, fresh build with -DwarningAsError=true
+PASS ModularBoxes/Definitions.lean
+PASS ModularBoxes/Interfaces.lean
+PASS ModularBoxes/Witness.lean
+PASS ModularBoxes/Divisibility.lean
+PASS ModularBoxes/Grid.lean
+PASS ModularBoxes/Scales.lean
+PASS ModularBoxes/Reduction.lean
+PASS ModularBoxes/Divisors.lean
+PASS ModularBoxes/Residues.lean
+PASS ModularBoxes/HyperbolaLift.lean
+PASS ModularBoxes/Hyperbola.lean
+PASS ModularBoxes/Fourier.lean
+PASS ModularBoxes/MomentBounds.lean
+PASS ModularBoxes/Moment.lean
+PASS ModularBoxes/Representatives.lean
+PASS ModularBoxes/PowerLift.lean
+PASS ModularBoxes/Sylvester.lean
+PASS ModularBoxes/DetBudget.lean
+PASS ModularBoxes/CurveLift.lean
+PASS ModularBoxes/CurveField.lean
+PASS ModularBoxes/RootDistance.lean
+PASS ModularBoxes/PadicClusters.lean
+PASS ModularBoxes/ClusterCRT.lean
+PASS ModularBoxes/ArchBounds.lean
+PASS ModularBoxes/GraphRadii.lean
+PASS ModularBoxes/GraphClusters.lean
+PASS ModularBoxes/GraphLift.lean
+PASS ModularBoxes/GraphPieces.lean
+PASS ModularBoxes/Graph.lean
+PASS ModularBoxes/Obstructions.lean
+PASS ModularBoxes/SharpExponents.lean
+PASS ModularBoxes/Sharpness.lean
+PASS ModularBoxes/RealIntervals.lean
+PASS ModularBoxes/RealBounds.lean
+PASS ModularBoxes/RealMoment.lean
+def ModularBoxes.TwoDimVojtaReduction : Prop :=
+∀ (d : ℕ),
+  1 ≤ d →
+    ∀ (B ξ : ℝ),
+      1 ≤ B →
+        0 < ξ →
+          ∃ r,
+            ∀ (P U W : ℝ),
+              2 ≤ P →
+                1 ≤ U →
+                  1 ≤ W →
+                    U ≤ P ^ B →
+                      W ≤ P ^ B →
+                        ∀ (F : Bi ℤ) (S : Finset ℕ),
+                          F ≠ 0 →
+                            DegreeLE F d →
+                              HeightLE F (P ^ B) →
+                                PrimeBudget S (P ^ B) →
+                                  ∃ Q, Q ≠ 0 ∧ DegreeLE Q r ∧ ∀ (z : Point), LargeDen F S P ξ U W z → Incident Q z
+def ModularBoxes.CurveIntegralParametrisation : Prop :=
+∀ (r : ℕ),
+  1 ≤ r →
+    ∀ (B : ℝ),
+      0 < B →
+        ∃ L,
+          ∀ (η : ℝ),
+            0 < η →
+              ∃ K,
+                0 < K ∧
+                  ∀ (P : ℝ),
+                    2 ≤ P →
+                      ∀ (Q : Bi ℂ),
+                        Q ≠ 0 →
+                          DegreeLE Q r →
+                            ∀ (s : Points),
+                              (∀ z ∈ s, InRange (P ^ B) (P ^ B) z ∧ Incident Q z) →
+                                ∃ parts,
+                                  IsPartition s parts ∧ ↑parts.card ≤ K * P ^ η ∧ ∀ u ∈ parts, CurvePiece Q r (P ^ L) u
+ModularBoxes.reduction_interface_exact : TwoDimVojtaReduction ↔ EquationStatement
+'ModularBoxes.reduction_interface_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.curve_interface_exact : CurveIntegralParametrisation ↔ PartitionStatement
+'ModularBoxes.curve_interface_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.reduction_witness :
+  ∃ F, F ≠ 0 ∧ DegreeLE F 1 ∧ HeightLE F (2 ^ 3) ∧ PrimeBudget {2} (2 ^ 3) ∧ LargeDen F {2} 2 1 1 1 (0, 1)
+'ModularBoxes.reduction_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.curve_witness :
+  ∃ Q s,
+    Q ≠ 0 ∧
+      DegreeLE Q 1 ∧ Finset.card s = 2 ∧ (∀ z ∈ s, InRange 2 2 z ∧ Incident Q z ∧ InBox (-1) 0 2 z) ∧ CurvePiece Q 1 2 s
+'ModularBoxes.curve_witness' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.SmoothHit.certificate {m R : ℕ} {F : Bi ℤ} {z : Point} (h : SmoothHit m R F z) (hR : 0 < R) (hm : m ∣ R) :
+  m * outsideRad R.primeFactors (value F z) ∣ denominator F z
+'ModularBoxes.SmoothHit.certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.Lifted.rect_equation (V : TwoDimVojtaReduction) (d c : ℕ) (hd : 1 ≤ d) (hc : 1 ≤ c) (ξ : ℝ) (hξ : 0 < ξ) :
+  ∃ r,
+    1 ≤ r ∧
+      ∀ (m : ℕ) (U W : ℝ) (s : Points),
+        2 ≤ m →
+          1 ≤ U →
+            1 ≤ W →
+              U ≤ ↑m →
+                W ≤ ↑m →
+                  U * W * ↑m ^ ξ < ↑m →
+                    (∀ z ∈ s, InRange U W z) → Lifted m d c s → ∃ Q, Q ≠ 0 ∧ DegreeLE Q r ∧ ∀ z ∈ s, Incident Q z
+'ModularBoxes.Lifted.rect_equation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.rect_reduction (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d c : ℕ) (hd : 1 ≤ d)
+  (hc : 1 ≤ c) (ε : ℝ) (hε : 0 < ε) :
+  ∃ r K,
+    1 ≤ r ∧
+      0 < K ∧
+        ∀ (m H₁ H₂ : ℕ),
+          2 ≤ m →
+            1 ≤ H₁ →
+              1 ≤ H₂ →
+                H₁ * H₂ ≤ m →
+                  ∀ (R : Point → Prop) (Z : ℝ),
+                    1 ≤ Z →
+                      HasLifts m d c (max H₁ H₂) R →
+                        PieceBound r (max H₁ H₂) R Z → ∀ (A B : ℤ), ↑(rectCount A B H₁ H₂ R) ≤ K * ↑(max H₁ H₂) ^ ε * Z
+'ModularBoxes.rect_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.box_reduction (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d c : ℕ) (hd : 1 ≤ d)
+  (hc : 1 ≤ c) (ε : ℝ) (hε : 0 < ε) :
+  ∃ r K,
+    1 ≤ r ∧
+      0 < K ∧
+        ∀ (m H : ℕ),
+          2 ≤ m →
+            1 ≤ H →
+              H ^ 2 ≤ m →
+                ∀ (R : Point → Prop) (Z : ℝ),
+                  1 ≤ Z → HasLifts m d c H R → PieceBound r H R Z → ∀ (A B : ℤ), ↑(count A B H R) ≤ K * ↑H ^ ε * Z
+'ModularBoxes.box_reduction' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.divisor_cost (C d : ℕ) (hc : 1 ≤ C) (hd : 1 ≤ d) (η : ℝ) (hη : 0 < η) :
+  ∃ K,
+    1 ≤ K ∧
+      ∀ (m H : ℕ), 1 ≤ m → 1 ≤ H → ∃ n, 0 < n ∧ n ∣ m ∧ (n = m ∨ H ^ d < n) ∧ ↑C ^ n.primeFactors.card ≤ K * ↑H ^ η
+'ModularBoxes.divisor_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.squarefree_rectangles (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m H₁ H₂ : ℕ),
+        2 ≤ m →
+          Squarefree m →
+            1 ≤ H₁ →
+              1 ≤ H₂ →
+                H₁ * H₂ ≤ m →
+                  ∀ (a : ZMod m), IsUnit a → ∀ (A B : ℤ), ↑(rectCount A B H₁ H₂ (hyperbola a)) ≤ K * ↑(max H₁ H₂) ^ ε
+'ModularBoxes.squarefree_rectangles' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.squarefree_small (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m H : ℕ),
+        2 ≤ m →
+          Squarefree m →
+            1 ≤ H → H ^ 2 ≤ m → ∀ (a : ZMod m), IsUnit a → ∀ (A B : ℤ), ↑(count A B H (hyperbola a)) ≤ K * ↑H ^ ε
+'ModularBoxes.squarefree_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.squarefree_boxes (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m H : ℕ),
+        2 ≤ m →
+          Squarefree m →
+            1 ≤ H →
+              H ≤ m →
+                ∀ (a : ZMod m), IsUnit a → ∀ (A B : ℤ), ↑(count A B H (hyperbola a)) ≤ K * ↑H ^ ε * (1 + ↑H ^ 2 / ↑m)
+'ModularBoxes.squarefree_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.cilleruelo_garaev (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p H : ℕ),
+        Nat.Prime p → 1 ≤ H → ↑H < √↑p → ∀ (a : ZMod p), a ≠ 0 → ∀ (A B : ℤ), ↑(count A B H (hyperbola a)) ≤ K * ↑H ^ ε
+'ModularBoxes.cilleruelo_garaev' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.prime_boxes (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p H : ℕ),
+        Nat.Prime p →
+          1 ≤ H →
+            H ≤ p → ∀ (a : ZMod p), a ≠ 0 → ∀ (A B : ℤ), ↑(count A B H (hyperbola a)) ≤ K * ↑H ^ ε * (1 + ↑H ^ 2 / ↑p)
+'ModularBoxes.prime_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.character_normalisation (p : ℕ) [NeZero p] (j : ℤ) :
+  ZMod.stdAddChar ↑j = Complex.exp (2 * ↑Real.pi * Complex.I * ↑j / ↑p)
+'ModularBoxes.character_normalisation' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.fourth_identity {p : ℕ} [NeZero p] (S : Finset ℤ) (w : ℤ → ℂ) :
+  1 / ↑p * ∑ j, ‖reciprocalSum S w j‖ ^ 4 = ∑ c, ‖convolution S w c‖ ^ 2
+'ModularBoxes.fourth_identity' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.weighted_reciprocal_fourth (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (H : ℕ),
+        1 ≤ H →
+          H ≤ p →
+            ∀ (A : ℤ),
+              ∀ S ⊆ interval A H,
+                (∀ x ∈ S, ↑x ≠ 0) →
+                  ∀ (w : ℤ → ℂ),
+                    1 / ↑p * ∑ j, ‖reciprocalSum S w j‖ ^ 4 ≤ C * ↑H ^ ε * (1 + ↑H ^ 2 / ↑p) * (∑ x ∈ S, ‖w x‖ ^ 2) ^ 2
+'ModularBoxes.weighted_reciprocal_fourth' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.detBudget_avoids {p d : ℕ} [Fact (Nat.Prime p)] (hd : 0 < d) {f : Polynomial (ZMod p)}
+  (hf : f.natDegree = d) (hs : f.Separable) : ¬p ∣ detBudget d (repPoly f)
+'ModularBoxes.detBudget_avoids' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.detBudget_contains {d ℓ : ℕ} (hl : Nat.Prime ℓ) (hd : 0 < d) {g : Polynomial ℤ} (hg : g.natDegree ≤ d)
+  (t : ℤ) (h : ↑ℓ ∣ Polynomial.eval t g) (h' : ↑ℓ ∣ Polynomial.eval t (Polynomial.derivative g)) : ℓ ∣ detBudget d g
+'ModularBoxes.detBudget_contains' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.curve_constant {p k d : ℕ} [Fact (Nat.Prime p)] (hk : 2 ≤ k) (hd : 2 ≤ d) {f U W : Polynomial (ZMod p)}
+  (hf : f.natDegree = d) (hs : f.Separable) (hu : U.natDegree < p) (he : W ^ k = f.comp U) :
+  U.natDegree = 0 ∧ W.natDegree = 0
+'ModularBoxes.curve_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.superelliptic_small (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (k d : ℕ) (hk : 2 ≤ k)
+  (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p H : ℕ),
+        Nat.Prime p →
+          ¬p ∣ k →
+            1 ≤ H →
+              H ^ 2 ≤ p →
+                ∀ (f : Polynomial (ZMod p)),
+                  f.natDegree = d → f.Separable → ∀ (A B : ℤ), ↑(count A B H (superelliptic k f)) ≤ K * ↑H ^ ε
+'ModularBoxes.superelliptic_small' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.superelliptic_boxes (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (k d : ℕ) (hk : 2 ≤ k)
+  (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p H : ℕ),
+        Nat.Prime p →
+          ¬p ∣ k →
+            1 ≤ H →
+              H ≤ p →
+                ∀ (f : Polynomial (ZMod p)),
+                  f.natDegree = d →
+                    f.Separable → ∀ (A B : ℤ), ↑(count A B H (superelliptic k f)) ≤ K * ↑H ^ ε * (1 + ↑H ^ 2 / ↑p)
+'ModularBoxes.superelliptic_boxes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.linear_curve_lower {H T : ℕ} (p : ℕ) {k : ℕ} (hk : 1 ≤ k) (h : T ^ k ≤ H) :
+  T ≤ count 0 0 H (superelliptic k Polynomial.X)
+'ModularBoxes.linear_curve_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.near_root {K : Type} [NormedField K] [CharZero K] (g : Polynomial ℤ)
+  (hs : Polynomial.Splits (RingHom.id K) (overField K g)) (x : ℤ) {R : ℝ} (hr : 0 ≤ R)
+  (h : ‖↑(Polynomial.eval x g)‖ < ‖↑g.leadingCoeff‖ * R ^ g.natDegree) : ∃ z ∈ (overField K g).roots, ‖↑x - z‖ < R
+'ModularBoxes.near_root' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.padic_clustering {p : ℕ} [Fact (Nat.Prime p)] {q e : ℕ} (g : Polynomial ℤ) (s : Finset ℤ)
+  (hd : ∀ x ∈ s, ↑p ^ e ∣ Polynomial.eval x g) (hc : ¬↑p ^ e ∣ g.leadingCoeff * (↑p ^ q) ^ g.natDegree) :
+  (Finset.image (fun x => ↑x) s).card ≤ g.natDegree
+'ModularBoxes.padic_clustering' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.ballExp_iff {N p c : ℕ} (hN : 0 < N) (hp : Nat.Prime p) (hc : c ≠ 0) (e q : ℕ) :
+  ballExp e (c.factorization p) N ≤ q ↔ p ^ e ∣ c * (p ^ q) ^ N
+'ModularBoxes.ballExp_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.cluster_local {n p : ℕ} (hp : Nat.Prime p) (g : Polynomial ℤ) (hg : 0 < g.natDegree) (s : Finset ℤ)
+  (h : ∀ x ∈ s, ↑n ∣ Polynomial.eval x g) : (Finset.image (fun x => ↑x) s).card ≤ g.natDegree
+'ModularBoxes.cluster_local' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.cluster_dvd {n : ℕ} (hn : 0 < n) (g : Polynomial ℤ) (hg : 0 < g.natDegree) :
+  n ∣ g.leadingCoeff.natAbs * clusterMod n g ^ g.natDegree
+'ModularBoxes.cluster_dvd' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.cluster_classes (n : ℕ) (g : Polynomial ℤ) (hg : 0 < g.natDegree) (s : Finset ℤ)
+  (h : ∀ x ∈ s, ↑n ∣ Polynomial.eval x g) : (Finset.image (fun x => ↑x) s).card ≤ g.natDegree ^ n.primeFactors.card
+'ModularBoxes.cluster_classes' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.arch_class (g : Polynomial ℤ) (hg : 0 < g.natDegree) (s : Finset ℤ) {M : ℕ} (hm : 0 < M) (a : ZMod M)
+  (hc : ∀ x ∈ s, ↑x = a) {R : ℝ} (hr : 1 ≤ R)
+  (he : ∀ x ∈ s, ↑(Polynomial.eval x g).natAbs ≤ ↑(g.leadingCoeff.natAbs * M ^ g.natDegree) * R ^ g.natDegree) :
+  ↑s.card ≤ ↑g.natDegree * (5 * R)
+'ModularBoxes.arch_class' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.rescaled_size {d n : ℕ} (hn : 0 < n) (hd : 0 < d) {V G : Polynomial ℤ} (hv : 0 < V.natDegree)
+  (hg : G.natDegree = d * V.natDegree) {c : ℤ} (hc : n.Coprime c.natAbs)
+  (hl : G.leadingCoeff = c * V.leadingCoeff ^ d) : n ≤ (V.leadingCoeff.natAbs * clusterMod n G ^ V.natDegree) ^ d
+'ModularBoxes.rescaled_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.kerr_mohammadi (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d : ℕ) (hd : 2 ≤ d) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m H : ℕ),
+        2 ≤ m →
+          1 ≤ H →
+            H ^ 2 ≤ m →
+              ∀ (f : Polynomial (ZMod m)),
+                f.natDegree = d →
+                  IsUnit f.leadingCoeff →
+                    ∀ (A B : ℤ), ↑(count A B H (polyGraph f)) ≤ K * ↑H ^ ε * (↑H ^ (1 / ↑d) + ↑H / ↑m ^ (1 / ↑d))
+'ModularBoxes.kerr_mohammadi' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.kerr_mohammadi_threshold (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d : ℕ) (hd : 3 ≤ d)
+  (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m H : ℕ),
+        2 ≤ m →
+          1 ≤ H →
+            ↑H ≤ ↑m ^ (1 / (↑d - 1)) →
+              ∀ (f : Polynomial (ZMod m)),
+                f.natDegree = d →
+                  IsUnit f.leadingCoeff → ∀ (A B : ℤ), ↑(count A B H (polyGraph f)) ≤ K * ↑H ^ (1 / ↑d + ε)
+'ModularBoxes.kerr_mohammadi_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.monomial_lower {r H : ℕ} (d : ℕ) (hr : 2 ≤ r) (hH : 1 ≤ H) :
+  H / r ≤ count 0 (-1) H (polyGraph (Polynomial.X ^ d))
+'ModularBoxes.monomial_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.integral_lower {H d T : ℕ} (m : ℕ) (hd : 1 ≤ d) (h : T ^ d ≤ H) :
+  T ≤ count 0 0 H (polyGraph (Polynomial.X ^ d))
+'ModularBoxes.integral_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.threshold_sharp (d : ℕ) (hd : 3 ≤ d) (α : ℝ) (hα : 1 / (↑d - 1) < α) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (K : ℝ) (N : ℕ),
+        ∃ r H,
+          2 ≤ r ∧
+            N < H ∧
+              1 ≤ H ∧
+                H ≤ r ^ d ∧
+                  2 ≤ r ^ d ∧
+                    ¬Nat.Prime (r ^ d) ∧
+                      ↑H ≤ ↑(r ^ d) ^ α ∧
+                        (4 ≤ d → H ^ 2 ≤ r ^ d) ∧
+                          (Polynomial.X ^ d).natDegree = d ∧
+                            IsUnit (Polynomial.X ^ d).leadingCoeff ∧
+                              K * ↑H ^ (1 / ↑d + ε) < ↑(count 0 (-1) H (polyGraph (Polynomial.X ^ d)))
+'ModularBoxes.threshold_sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.first_term_needed (d : ℕ) (hd : 2 ≤ d) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (K : ℝ) (N : ℕ),
+        ∃ m H,
+          N < H ∧
+            1 ≤ H ∧
+              H ^ 2 ≤ m ∧
+                2 ≤ m ∧
+                  ¬Nat.Prime m ∧
+                    (Polynomial.X ^ d).natDegree = d ∧
+                      IsUnit (Polynomial.X ^ d).leadingCoeff ∧
+                        K * ↑H ^ ε * (↑H / ↑m ^ (1 / ↑d)) < ↑(count 0 0 H (polyGraph (Polynomial.X ^ d)))
+'ModularBoxes.first_term_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.second_term_needed (d : ℕ) (hd : 4 ≤ d) :
+  ∃ ε,
+    0 < ε ∧
+      ∀ (K : ℝ) (N : ℕ),
+        ∃ m H,
+          N < H ∧
+            1 ≤ H ∧
+              H ^ 2 ≤ m ∧
+                2 ≤ m ∧
+                  ¬Nat.Prime m ∧
+                    (Polynomial.X ^ d).natDegree = d ∧
+                      IsUnit (Polynomial.X ^ d).leadingCoeff ∧
+                        K * ↑H ^ ε * ↑H ^ (1 / ↑d) < ↑(count 0 (-1) H (polyGraph (Polynomial.X ^ d)))
+'ModularBoxes.second_term_needed' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.small_degree_absorption {d m : ℕ} (hd : 2 ≤ d) (hd' : d ≤ 3) {H : ℝ} (hh : 1 ≤ H) (hs : H ^ 2 ≤ ↑m) :
+  H / ↑m ^ (1 / ↑d) ≤ H ^ (1 / ↑d)
+'ModularBoxes.small_degree_absorption' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.mem_realInterval {x : ℤ} {A H : ℝ} : x ∈ realInterval A H ↔ A < ↑x ∧ ↑x ≤ A + H
+'ModularBoxes.mem_realInterval' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.realInterval_nat (A : ℝ) (H : ℕ) : realInterval A ↑H = interval ⌊A⌋ H
+'ModularBoxes.realInterval_nat' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.cilleruelo_garaev_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p : ℕ) (H : ℝ),
+        Nat.Prime p →
+          1 ≤ H → H < √↑p → ∀ (a : ZMod p), a ≠ 0 → ∀ (A B : ℝ), ↑(realCount A B H (hyperbola a)) ≤ K * H ^ ε
+'ModularBoxes.cilleruelo_garaev_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.squarefree_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m : ℕ) (H : ℝ),
+        2 ≤ m →
+          Squarefree m →
+            1 ≤ H →
+              H ≤ ↑m →
+                ∀ (a : ZMod m), IsUnit a → ∀ (A B : ℝ), ↑(realCount A B H (hyperbola a)) ≤ K * H ^ ε * (1 + H ^ 2 / ↑m)
+'ModularBoxes.squarefree_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.weighted_fourth_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (ε : ℝ) (hε : 0 < ε) :
+  ∃ C,
+    0 < C ∧
+      ∀ (p : ℕ) [inst : Fact (Nat.Prime p)] (H : ℝ),
+        1 ≤ H →
+          H ≤ ↑p →
+            ∀ (A : ℝ),
+              ∀ S ⊆ realInterval A H,
+                (∀ x ∈ S, ↑x ≠ 0) →
+                  ∀ (w : ℤ → ℂ),
+                    1 / ↑p * ∑ j, ‖reciprocalSum S w j‖ ^ 4 ≤ C * H ^ ε * (1 + H ^ 2 / ↑p) * (∑ x ∈ S, ‖w x‖ ^ 2) ^ 2
+'ModularBoxes.weighted_fourth_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.superelliptic_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (k d : ℕ) (hk : 2 ≤ k)
+  (hd : 2 ≤ d) (ε : ℝ) (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (p : ℕ) (H : ℝ),
+        Nat.Prime p →
+          ¬p ∣ k →
+            1 ≤ H →
+              H ≤ ↑p →
+                ∀ (f : Polynomial (ZMod p)),
+                  f.natDegree = d →
+                    f.Separable → ∀ (A B : ℝ), ↑(realCount A B H (superelliptic k f)) ≤ K * H ^ ε * (1 + H ^ 2 / ↑p)
+'ModularBoxes.superelliptic_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.graph_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d : ℕ) (hd : 2 ≤ d) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m : ℕ) (H : ℝ),
+        2 ≤ m →
+          1 ≤ H →
+            H ≤ √↑m →
+              ∀ (f : Polynomial (ZMod m)),
+                f.natDegree = d →
+                  IsUnit f.leadingCoeff →
+                    ∀ (A B : ℝ), ↑(realCount A B H (polyGraph f)) ≤ K * H ^ ε * (H ^ (1 / ↑d) + H / ↑m ^ (1 / ↑d))
+'ModularBoxes.graph_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+ModularBoxes.threshold_real (V : TwoDimVojtaReduction) (D : CurveIntegralParametrisation) (d : ℕ) (hd : 3 ≤ d) (ε : ℝ)
+  (hε : 0 < ε) :
+  ∃ K,
+    0 < K ∧
+      ∀ (m : ℕ) (H : ℝ),
+        2 ≤ m →
+          1 ≤ H →
+            H ≤ ↑m ^ (1 / (↑d - 1)) →
+              ∀ (f : Polynomial (ZMod m)),
+                f.natDegree = d →
+                  IsUnit f.leadingCoeff → ∀ (A B : ℝ), ↑(realCount A B H (polyGraph f)) ≤ K * H ^ (1 / ↑d + ε)
+'ModularBoxes.threshold_real' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS Check.lean (47 exact dependency lists)
+PASS all inputs stable
