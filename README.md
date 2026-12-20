@@ -69,7 +69,7 @@ $$
 J_f(I, J; m) = \\#\\{(x, y) \in I \times J : y \equiv f(x) \pmod m\\} \ll_{d, \varepsilon} H^\varepsilon \bigl(H^{1/d} + H / m^{1/d}\bigr) \qquad (1 \le H \le \sqrt{m}).
 $$
 
-  For $d \ge 3$, this yields $J_f(I, J; m) \ll_{d, \varepsilon} H^{1/d + \varepsilon}$ uniformly for $1 \le H \le m^{1/(d-1)}$. **Unconditionally**, $1/(d-1)$ is the sharp maximal exponent for all $d \ge 3$ (via $m = r^d$, $f(X) = X^d$), and within $1 \le H \le \sqrt{m}$ both terms are separately necessary precisely for $d \ge 4$ (for $`d \in \{2, 3\}`$ the second term never exceeds the first).
+  For $d \ge 3$, this yields $J_f(I, J; m) \ll_{d, \varepsilon} H^{1/d + \varepsilon}$ uniformly for $1 \le H \le m^{1/(d-1)}$. **Unconditionally**, no exponent strictly larger than $1/(d-1)$ is possible for any $d \ge 3$ (via $m = r^d$, $f(X) = X^d$), so attaining $1/(d-1)$ under **(V)** is sharp; and within $1 \le H \le \sqrt{m}$ both terms are separately necessary precisely for $d \ge 4$ (for $`d \in \{2, 3\}`$ the second term never exceeds the first).
 
 *(A remark notes two direct consequences of Davidson–Wooley's Lemmas 2.2–2.3—Cluckers et al. Conjecture 1.8 and $`O_{h,\delta}(1)`$ unit $`h`$-th roots in intervals of length $`\le m^{1-\delta}`$—explicitly claiming neither as a new result.)*
 

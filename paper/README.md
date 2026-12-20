@@ -18,4 +18,4 @@ The companion formal development takes Theorem 1 and the partition theorem as ex
 
 In this directory run `tectonic main.tex` with an installed TeX bundle, or use `tectonic --only-cached main.tex` with the required files already cached. The article uses geometry, AMS packages, microtype, hyperref and BibTeX with the plain style. The tested offline build used Tectonic 0.17.0 and produced 12 A4 pages.
 
-The two clean offline builds used `SOURCE_DATE_EPOCH=1797379200` and the same cached bundle. Both gave SHA-256 `f803cb194908e015a933029bfeb230fdf4cf0e17d7cf10b9202fb1bd164fbe61` for `main.pdf`. A different TeX bundle can change the PDF bytes.
+The two clean offline builds used `SOURCE_DATE_EPOCH=1797379200` and the same cached bundle. Both gave SHA-256 `b218efcfaa12ea992bb81f1963f33eef19c9e6c0d7d578fa46f68210ec45d432` for `main.pdf`. A different TeX bundle can change the PDF bytes.
